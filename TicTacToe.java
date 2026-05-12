@@ -9,9 +9,12 @@ public class TicTacToe {
     public static void displayBoard(char[][] board) {
 
         for (int i = 0; i < 3; i++) {
+
             for (int j = 0; j < 3; j++) {
+
                 System.out.print(board[i][j] + " ");
             }
+
             System.out.println();
         }
     }
@@ -37,6 +40,7 @@ public class TicTacToe {
     public static boolean validateMove(char[][] board, int row, int col) {
 
         if (row < 0 || row > 2 || col < 0 || col > 2) {
+
             return false;
         }
 
@@ -49,10 +53,10 @@ public class TicTacToe {
         board[row][col] = symbol;
     }
 
-    // Check Winning Condition
+    // Check Winner
     public static boolean checkWin(char[][] board, char symbol) {
 
-        // Check Rows
+        // Rows
         for (int i = 0; i < 3; i++) {
 
             if (board[i][0] == symbol &&
@@ -63,7 +67,7 @@ public class TicTacToe {
             }
         }
 
-        // Check Columns
+        // Columns
         for (int j = 0; j < 3; j++) {
 
             if (board[0][j] == symbol &&
@@ -74,7 +78,7 @@ public class TicTacToe {
             }
         }
 
-        // Check Main Diagonal
+        // Main Diagonal
         if (board[0][0] == symbol &&
             board[1][1] == symbol &&
             board[2][2] == symbol) {
@@ -82,7 +86,7 @@ public class TicTacToe {
             return true;
         }
 
-        // Check Opposite Diagonal
+        // Opposite Diagonal
         if (board[0][2] == symbol &&
             board[1][1] == symbol &&
             board[2][0] == symbol) {
@@ -93,23 +97,26 @@ public class TicTacToe {
         return false;
     }
 
-    // Check Draw
+    // Detect Draw Condition
     public static boolean checkDraw(char[][] board) {
 
         for (int i = 0; i < 3; i++) {
 
             for (int j = 0; j < 3; j++) {
 
+                // Empty cell still exists
                 if (board[i][j] == '-') {
+
                     return false;
                 }
             }
         }
 
+        // No empty cells found
         return true;
     }
 
-    // Computer Move
+    // Computer Random Move
     public static void computerMove(char[][] board, char computerSymbol) {
 
         Random random = new Random();
@@ -176,7 +183,7 @@ public class TicTacToe {
             System.out.println("Computer plays first");
         }
 
-        // Game Loop
+        // Continuous Game Loop
         while (true) {
 
             displayBoard(board);
@@ -194,7 +201,7 @@ public class TicTacToe {
 
                     placeMove(board, row, col, userSymbol);
 
-                    // Check User Win
+                    // User Win Check
                     if (checkWin(board, userSymbol)) {
 
                         displayBoard(board);
@@ -215,7 +222,7 @@ public class TicTacToe {
 
                 computerMove(board, computerSymbol);
 
-                // Check Computer Win
+                // Computer Win Check
                 if (checkWin(board, computerSymbol)) {
 
                     displayBoard(board);
@@ -228,7 +235,7 @@ public class TicTacToe {
                 userTurn = true;
             }
 
-            // Check Draw
+            // Draw Check
             if (checkDraw(board)) {
 
                 displayBoard(board);
