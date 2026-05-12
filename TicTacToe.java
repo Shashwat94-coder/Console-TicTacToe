@@ -21,9 +21,7 @@ public class TicTacToe {
 
         System.out.print("\nEnter slot number (1-9): ");
 
-        int slot = sc.nextInt();
-
-        return slot;
+        return sc.nextInt();
     }
 
     // Convert Slot to Row and Column
@@ -42,17 +40,40 @@ public class TicTacToe {
             return false;
         }
 
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+        return board[row][col] == '-';
     }
 
     // Place Move
     public static void placeMove(char[][] board, int row, int col, char symbol) {
 
         board[row][col] = symbol;
+    }
+
+    // Computer Random Move
+    public static void computerMove(char[][] board, char computerSymbol) {
+
+        Random random = new Random();
+
+        while (true) {
+
+            int slot = random.nextInt(9) + 1;
+
+            int[] position = convertPosition(slot);
+
+            int row = position[0];
+            int col = position[1];
+
+            boolean isValid = validateMove(board, row, col);
+
+            if (isValid) {
+
+                placeMove(board, row, col, computerSymbol);
+
+                System.out.println("\nComputer selected slot: " + slot);
+
+                break;
+            }
+        }
     }
 
     public static void main(String[] args) {
@@ -77,47 +98,43 @@ public class TicTacToe {
 
         char userSymbol;
         char computerSymbol;
-        String firstPlayer;
 
         if (toss == 0) {
             userSymbol = 'X';
             computerSymbol = 'O';
-            firstPlayer = "User";
+            System.out.println("\nUser plays first");
         } else {
             userSymbol = 'O';
             computerSymbol = 'X';
-            firstPlayer = "Computer";
+            System.out.println("\nComputer plays first");
         }
 
-        // Display Toss Result
-        System.out.println("\nToss Result:");
-        System.out.println("User Symbol: " + userSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
-        System.out.println(firstPlayer + " will play first.");
-
-        // User Input
+        // User Move
         int userSlot = userInput();
 
-        // Convert Position
         int[] position = convertPosition(userSlot);
 
         int row = position[0];
         int col = position[1];
 
-        // Validate Move
         boolean isValid = validateMove(board, row, col);
 
         if (isValid) {
 
-            // Place User Move
             placeMove(board, row, col, userSymbol);
 
-            System.out.println("\nBoard After Move:");
+            System.out.println("\nBoard After User Move:");
             displayBoard(board);
 
         } else {
 
             System.out.println("Invalid Move");
         }
+
+        // Computer Move
+        computerMove(board, computerSymbol);
+
+        System.out.println("\nBoard After Computer Move:");
+        displayBoard(board);
     }
 }
