@@ -1,28 +1,47 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
-    public static void main(String[] args) {
+    // Method to display board
+    public static void displayBoard(char[][] board) {
 
-        char[][] board = new char[3][3];
-
-        // Initialize board with '-'
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
-        }
-
-        // Print Empty Board
-        System.out.println("Initial Board:");
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 System.out.print(board[i][j] + " ");
             }
             System.out.println();
         }
+    }
 
-        // UC2 : Toss to decide first player
+    // Method to accept user input
+    public static int userInput() {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("\nEnter slot number (1-9): ");
+
+        int slot = sc.nextInt();
+
+        return slot;
+    }
+
+    public static void main(String[] args) {
+
+        char[][] board = new char[3][3];
+
+        // Initialize board
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = '-';
+            }
+        }
+
+        // Display board
+        System.out.println("Initial Board:");
+        displayBoard(board);
+
+        // UC2 Toss Logic
         Random random = new Random();
 
         int toss = random.nextInt(2);
@@ -41,10 +60,15 @@ public class TicTacToe {
             firstPlayer = "Computer";
         }
 
-        // Display Result
+        // Display toss result
         System.out.println("\nToss Result:");
         System.out.println("User Symbol: " + userSymbol);
         System.out.println("Computer Symbol: " + computerSymbol);
         System.out.println(firstPlayer + " will play first.");
+
+        // UC3 User Input
+        int userSlot = userInput();
+
+        System.out.println("User selected slot: " + userSlot);
     }
 }
