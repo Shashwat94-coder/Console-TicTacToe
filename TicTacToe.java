@@ -24,7 +24,7 @@ public class TicTacToe {
         return sc.nextInt();
     }
 
-    // Convert Slot to Row and Column
+    // Convert Slot
     public static int[] convertPosition(int slot) {
 
         int row = (slot - 1) / 3;
@@ -49,37 +49,44 @@ public class TicTacToe {
         board[row][col] = symbol;
     }
 
-    // Check Win
+    // Check Winning Condition
     public static boolean checkWin(char[][] board, char symbol) {
 
-        // Rows
+        // Check Rows
         for (int i = 0; i < 3; i++) {
+
             if (board[i][0] == symbol &&
                 board[i][1] == symbol &&
                 board[i][2] == symbol) {
+
                 return true;
             }
         }
 
-        // Columns
+        // Check Columns
         for (int j = 0; j < 3; j++) {
+
             if (board[0][j] == symbol &&
                 board[1][j] == symbol &&
                 board[2][j] == symbol) {
+
                 return true;
             }
         }
 
-        // Diagonals
+        // Check Main Diagonal
         if (board[0][0] == symbol &&
             board[1][1] == symbol &&
             board[2][2] == symbol) {
+
             return true;
         }
 
+        // Check Opposite Diagonal
         if (board[0][2] == symbol &&
             board[1][1] == symbol &&
             board[2][0] == symbol) {
+
             return true;
         }
 
@@ -90,6 +97,7 @@ public class TicTacToe {
     public static boolean checkDraw(char[][] board) {
 
         for (int i = 0; i < 3; i++) {
+
             for (int j = 0; j < 3; j++) {
 
                 if (board[i][j] == '-') {
@@ -132,7 +140,9 @@ public class TicTacToe {
 
         // Initialize Board
         for (int i = 0; i < 3; i++) {
+
             for (int j = 0; j < 3; j++) {
+
                 board[i][j] = '-';
             }
         }
@@ -144,17 +154,25 @@ public class TicTacToe {
 
         char userSymbol;
         char computerSymbol;
+
         boolean userTurn;
 
         if (toss == 0) {
+
             userSymbol = 'X';
             computerSymbol = 'O';
+
             userTurn = true;
+
             System.out.println("User plays first");
+
         } else {
+
             userSymbol = 'O';
             computerSymbol = 'X';
+
             userTurn = false;
+
             System.out.println("Computer plays first");
         }
 
@@ -165,9 +183,9 @@ public class TicTacToe {
 
             if (userTurn) {
 
-                int userSlot = userInput();
+                int slot = userInput();
 
-                int[] position = convertPosition(userSlot);
+                int[] position = convertPosition(slot);
 
                 int row = position[0];
                 int col = position[1];
@@ -176,6 +194,7 @@ public class TicTacToe {
 
                     placeMove(board, row, col, userSymbol);
 
+                    // Check User Win
                     if (checkWin(board, userSymbol)) {
 
                         displayBoard(board);
@@ -196,6 +215,7 @@ public class TicTacToe {
 
                 computerMove(board, computerSymbol);
 
+                // Check Computer Win
                 if (checkWin(board, computerSymbol)) {
 
                     displayBoard(board);
@@ -208,7 +228,7 @@ public class TicTacToe {
                 userTurn = true;
             }
 
-            // Draw Check
+            // Check Draw
             if (checkDraw(board)) {
 
                 displayBoard(board);
