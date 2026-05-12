@@ -3,6 +3,8 @@ import java.util.Scanner;
 
 public class TicTacToe {
 
+    static Scanner sc = new Scanner(System.in);
+
     // Display Board
     public static void displayBoard(char[][] board) {
 
@@ -16,8 +18,6 @@ public class TicTacToe {
 
     // User Input
     public static int userInput() {
-
-        Scanner sc = new Scanner(System.in);
 
         System.out.print("\nEnter slot number (1-9): ");
 
@@ -49,7 +49,59 @@ public class TicTacToe {
         board[row][col] = symbol;
     }
 
-    // Computer Random Move
+    // Check Win
+    public static boolean checkWin(char[][] board, char symbol) {
+
+        // Rows
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == symbol &&
+                board[i][1] == symbol &&
+                board[i][2] == symbol) {
+                return true;
+            }
+        }
+
+        // Columns
+        for (int j = 0; j < 3; j++) {
+            if (board[0][j] == symbol &&
+                board[1][j] == symbol &&
+                board[2][j] == symbol) {
+                return true;
+            }
+        }
+
+        // Diagonals
+        if (board[0][0] == symbol &&
+            board[1][1] == symbol &&
+            board[2][2] == symbol) {
+            return true;
+        }
+
+        if (board[0][2] == symbol &&
+            board[1][1] == symbol &&
+            board[2][0] == symbol) {
+            return true;
+        }
+
+        return false;
+    }
+
+    // Check Draw
+    public static boolean checkDraw(char[][] board) {
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+
+                if (board[i][j] == '-') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    // Computer Move
     public static void computerMove(char[][] board, char computerSymbol) {
 
         Random random = new Random();
@@ -63,9 +115,7 @@ public class TicTacToe {
             int row = position[0];
             int col = position[1];
 
-            boolean isValid = validateMove(board, row, col);
-
-            if (isValid) {
+            if (validateMove(board, row, col)) {
 
                 placeMove(board, row, col, computerSymbol);
 
@@ -87,10 +137,6 @@ public class TicTacToe {
             }
         }
 
-        // Display Initial Board
-        System.out.println("Initial Board:");
-        displayBoard(board);
-
         // Toss Logic
         Random random = new Random();
 
@@ -98,43 +144,79 @@ public class TicTacToe {
 
         char userSymbol;
         char computerSymbol;
+        boolean userTurn;
 
         if (toss == 0) {
             userSymbol = 'X';
             computerSymbol = 'O';
-            System.out.println("\nUser plays first");
+            userTurn = true;
+            System.out.println("User plays first");
         } else {
             userSymbol = 'O';
             computerSymbol = 'X';
-            System.out.println("\nComputer plays first");
+            userTurn = false;
+            System.out.println("Computer plays first");
         }
 
-        // User Move
-        int userSlot = userInput();
+        // Game Loop
+        while (true) {
 
-        int[] position = convertPosition(userSlot);
-
-        int row = position[0];
-        int col = position[1];
-
-        boolean isValid = validateMove(board, row, col);
-
-        if (isValid) {
-
-            placeMove(board, row, col, userSymbol);
-
-            System.out.println("\nBoard After User Move:");
             displayBoard(board);
 
-        } else {
+            if (userTurn) {
 
-            System.out.println("Invalid Move");
+                int userSlot = userInput();
+
+                int[] position = convertPosition(userSlot);
+
+                int row = position[0];
+                int col = position[1];
+
+                if (validateMove(board, row, col)) {
+
+                    placeMove(board, row, col, userSymbol);
+
+                    if (checkWin(board, userSymbol)) {
+
+                        displayBoard(board);
+
+                        System.out.println("\nUser Wins!");
+
+                        break;
+                    }
+
+                    userTurn = false;
+
+                } else {
+
+                    System.out.println("Invalid Move");
+                }
+
+            } else {
+
+                computerMove(board, computerSymbol);
+
+                if (checkWin(board, computerSymbol)) {
+
+                    displayBoard(board);
+
+                    System.out.println("\nComputer Wins!");
+
+                    break;
+                }
+
+                userTurn = true;
+            }
+
+            // Draw Check
+            if (checkDraw(board)) {
+
+                displayBoard(board);
+
+                System.out.println("\nMatch Draw!");
+
+                break;
+            }
         }
-
-        // Computer Move
-        computerMove(board, computerSymbol);
-
-        System.out.println("\nBoard After Computer Move:");
-        displayBoard(board);
     }
 }
