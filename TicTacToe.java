@@ -38,17 +38,21 @@ public class TicTacToe {
     // Validate Move
     public static boolean validateMove(char[][] board, int row, int col) {
 
-        // Check boundaries
         if (row < 0 || row > 2 || col < 0 || col > 2) {
             return false;
         }
 
-        // Check empty cell
         if (board[row][col] != '-') {
             return false;
         }
 
         return true;
+    }
+
+    // Place Move
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+
+        board[row][col] = symbol;
     }
 
     public static void main(String[] args) {
@@ -62,7 +66,7 @@ public class TicTacToe {
             }
         }
 
-        // Display Board
+        // Display Initial Board
         System.out.println("Initial Board:");
         displayBoard(board);
 
@@ -94,23 +98,25 @@ public class TicTacToe {
         // User Input
         int userSlot = userInput();
 
-        System.out.println("User selected slot: " + userSlot);
-
         // Convert Position
         int[] position = convertPosition(userSlot);
 
         int row = position[0];
         int col = position[1];
 
-        System.out.println("Row Index: " + row);
-        System.out.println("Column Index: " + col);
-
         // Validate Move
         boolean isValid = validateMove(board, row, col);
 
         if (isValid) {
-            System.out.println("Valid Move");
+
+            // Place User Move
+            placeMove(board, row, col, userSymbol);
+
+            System.out.println("\nBoard After Move:");
+            displayBoard(board);
+
         } else {
+
             System.out.println("Invalid Move");
         }
     }
